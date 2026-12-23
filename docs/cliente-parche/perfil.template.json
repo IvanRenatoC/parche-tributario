@@ -1,0 +1,21 @@
+{
+  "nombre_operativo": "Parche",
+  "razon_social": null,
+  "rut": null,
+  "tipo_societario": null,
+  "fecha_inicio_actividades": null,
+  "giro_actividades": [],
+  "regimen_tributario": null,
+  "periodo_inicio_contable": null,
+  "obligaciones_confirmadas": [],
+  "bancos_autorizados": [],
+  "moneda_operativa": "CLP",
+  "responsables_operativos": [
+    "Ivan Renato",
+    "Daniel Olmedo"
+  ],
+  "apoyo_externo": "Sendera",
+  "fuentes_de_verificacion": {},
+  "politica_datos_aprobada": false,
+  "estado": "pendiente_verificacion"
+}

@@ -1,40 +1,20 @@
-# Índice de referencias
+# Índice de referencias — Parche Tributario
 
-> **Este archivo no se borra: se reemplaza su contenido.** Las filas de abajo son un ejemplo de
-> forma. **Bórralas y deja las tuyas.**
->
-> Es la puerta de entrada a `refs/`. Los agentes entran por aquí, no por los documentos originales.
+Estado inicial: catálogo y guías de consulta preparados el 2026-12-23. No constituyen una validación profesional ni una certificación de vigencia. Las reglas operativas sustantivas están pendientes de revisión. No confundir fecha de consulta, publicación, entrada en vigor y período tributario.
 
-## Qué rige
+| Tema | Guía operativa | Fuentes principales |
+|---|---|---|
+| Procedimiento y obligaciones | [Código Tributario](codigo-tributario.md) | DL 830, SII |
+| Renta, gastos, régimen y F22 | [Renta](renta.md) | DL 824, SII |
+| IVA, crédito fiscal y F29 | [IVA](iva.md) | DL 825, SII |
+| Facturas, boletas, XML y RCV | [Documentos](documentos-tributarios.md) | SII |
+| Cierre y vencimientos | [Calendario](obligaciones-calendario.md) | SII |
+| UTM, UF y monedas | [Indicadores](indicadores.md) | SII, Banco Central |
+| Cloud, SaaS y APIs extranjeras | [Exterior](servicios-extranjeros.md) | DL 824, DL 825, SII |
+| Contabilidad y conciliación | [Estándares](estandares-contables.md) | IFRS Foundation, marco aplicable por confirmar |
+| Privacidad | [Datos personales](proteccion-datos.md) | Ley 19.628 y modificaciones de Ley 21.719 |
+| Vigilancia | [Política](ACTUALIZACION.md) | [Catálogo de fuentes](fuentes.json) |
 
-| Tema | Qué decide | Documento | Versión vigente | Extracto | Original |
-|---|---|---|---|---|---|
-| `<tema del trabajo>` | `<qué pregunta se resuelve mirando esto>` | `<nombre del documento>` | `<versión o año>` | `refs/_norma.md` | `originales/<archivo>` |
-| `<otro tema>` | `<qué decide>` | `<documento>` | `<versión>` | `refs/<archivo>.md` | `<enlace o "no versionado">` |
+Consultar el texto oficial y su versión histórica para cada caso material. La legislación y sus reglamentos se distinguen de instrucciones administrativas, jurisprudencia y preguntas frecuentes (orientativas). Si hay contradicción, duda, falta de acceso o cambio pendiente relevante, escalar a revisión humana; no concluir por defecto. No asumir el régimen ni el marco contable de Parche.
 
-## Cómo se llena
-
-- **Una fila por documento que de verdad rige.** Si mirarlo no cambia ninguna decisión del trabajo,
-  no va en el índice.
-- **La columna "Qué decide" es la más útil:** es la que permite encontrar la referencia partiendo
-  del problema y no del nombre del documento, que nadie recuerda.
-- **La versión vigente es obligatoria.** Una cita sin versión no sirve para defender un criterio.
-- Si el original no está versionado en el repositorio —lo normal, ver `refs/README.md`—, la última
-  columna dice dónde conseguirlo.
-
-## Vigencias por revisar
-
-Los documentos normativos se actualizan y las citas envejecen en silencio. Anota cuándo revisar
-cada uno.
-
-| Documento | Última revisión | Próxima revisión | Responsable |
-|---|---|---|---|
-| `<documento>` | `<fecha>` | `<fecha>` | `<quién>` |
-
-## Qué NO está en `refs/`
-
-Decirlo evita que alguien asuma que el silencio significa "no aplica".
-
-- `<materia que rige pero todavía no está documentada acá>` → `<dónde ir a buscarla mientras tanto>`
-- `<lo que es criterio propio de la oficina, no norma externa>` → vive en `staff/` y en `CLAUDE.md`
-- `<lo que es material de un solo especialista>` → vive en `staff/<id>/referencias/`
+Guardar originales públicos permitidos en `originales/` con procedencia y versión; conservar historial. Nunca guardar datos de clientes ni material de terceros sin autorización.

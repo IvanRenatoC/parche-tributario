@@ -1,0 +1,36 @@
+name: Vigilancia normativa chilena
+on:
+  schedule:
+    - cron: '23 11 * * *' # UTC: 08:23 / 07:23 Chile continental según horario estacional
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: vigilancia-normativa
+  cancel-in-progress: false
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Consultar fuentes públicas
+        run: python3 scripts/monitor_normativa.py --output "$RUNNER_TEMP/normativa"
+      - name: Registrar alerta en GitHub Issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/normativa"
+          cat "$dir/report.md" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$(cat "$dir/pending.txt")" = 0 ]; then exit 0; fi
+          title='Vigilancia normativa: revisión pendiente'
+          issue=$(gh issue list --state open --limit 100 --json number,title --jq '.[] | select(.title == "Vigilancia normativa: revisión pendiente") | .number' | head -n 1)
+          if [ -n "$issue" ]; then
+            gh issue edit "$issue" --body-file "$dir/report.md"
+          else
+            gh issue create --title "$title" --body-file "$dir/report.md"
+          fi

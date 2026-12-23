@@ -1,0 +1,5 @@
+id,tipo,total_clp,estado
+D001,factura_compra,11900,recibido
+D001,factura_compra,11900,recibido
+D002,factura_venta,23800,emitido
+D003,factura_compra,5000,recibido

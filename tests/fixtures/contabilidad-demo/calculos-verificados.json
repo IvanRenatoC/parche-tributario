@@ -1,0 +1,19 @@
+{
+  "estado": "fixture sintético; verificado por prueba determinista tests/test_fase1.py",
+  "documentos_unicos": 3,
+  "duplicados": 1,
+  "movimientos": 3,
+  "coincidencias_propuestas": [
+    "M001:D001",
+    "M002:D002"
+  ],
+  "movimientos_sin_respaldo": [
+    "M003"
+  ],
+  "documentos_sin_movimiento": [
+    "D003"
+  ],
+  "saldo_inicial_clp": 100000,
+  "flujo_neto_clp": 10400,
+  "saldo_final_clp": 110400
+}

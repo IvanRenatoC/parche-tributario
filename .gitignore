@@ -36,3 +36,20 @@ venv/
 # !clientes/README.md
 # !clientes/_PLANTILLA/
 # !clientes/_cliente-ejemplo/
+
+# --- Parche Tributario: privacidad obligatoria ---
+/clientes/*
+!/clientes/README.md
+!/clientes/_PLANTILLA/
+!/clientes/_cliente-ejemplo/
+/clientes/parche/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+__pycache__/
+*.pyc
+.claude/settings.local.json

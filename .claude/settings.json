@@ -1,25 +1,26 @@
 {
   "permissions": {
-    "allow": [
-      "Bash(python3 .claude/scripts/ingesta.py:*)",
-      "Bash(python3 .claude/scripts/resolver.py:*)"
-    ],
+    "defaultMode": "default",
     "deny": [
-      "Write(./clientes/*/input/**)",
-      "Edit(./clientes/*/input/**)",
-      "Edit(./clientes/*/runs/*/adjuntos/**)",
-      "Bash(rm:*)",
-      "Bash(git push:*)"
+      "Bash",
+      "NotebookEdit",
+      "MultiEdit",
+      "mcp__*"
+    ],
+    "ask": [
+      "Write",
+      "Edit"
     ]
   },
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Read|Write|Edit|MultiEdit|NotebookEdit|Glob|Grep|Bash",
+        "matcher": "",
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/aislar-cliente.py\""
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/aislar-cliente.py\"",
+            "timeout": 30
           }
         ]
       }

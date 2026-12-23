@@ -1,0 +1,110 @@
+[
+  {
+    "id": "codigo-tributario",
+    "nombre": "Código Tributario — DL 830",
+    "url": "https://www.bcn.cl/leychile/Navegar?idNorma=6374",
+    "tipo": "ley"
+  },
+  {
+    "id": "renta",
+    "nombre": "Ley sobre Impuesto a la Renta — DL 824",
+    "url": "https://www.bcn.cl/leychile/Navegar?idNorma=6368",
+    "tipo": "ley"
+  },
+  {
+    "id": "iva",
+    "nombre": "Ley sobre Impuesto a las Ventas y Servicios — DL 825",
+    "url": "https://www.bcn.cl/leychile/Navegar?idNorma=6369",
+    "tipo": "ley"
+  },
+  {
+    "id": "datos-personales",
+    "nombre": "Ley 21.719 — Protección de datos",
+    "url": "https://www.bcn.cl/leychile/Navegar?idNorma=1209272&idParte=0",
+    "tipo": "ley"
+  },
+  {
+    "id": "sii-normativa",
+    "nombre": "SII — Normativa y legislación",
+    "url": "https://www.sii.cl/normativa_legislacion/",
+    "tipo": "indice"
+  },
+  {
+    "id": "circulares",
+    "nombre": "SII — Circulares del año",
+    "url": "https://www.sii.cl/normativa_legislacion/circulares/{year}/indcir{year}.htm",
+    "tipo": "indice"
+  },
+  {
+    "id": "resoluciones",
+    "nombre": "SII — Resoluciones del año",
+    "url": "https://www.sii.cl/normativa_legislacion/resoluciones/{year}/res_ind{year}.htm",
+    "tipo": "indice"
+  },
+  {
+    "id": "oficios-renta",
+    "nombre": "SII — Jurisprudencia administrativa renta",
+    "url": "https://www.sii.cl/normativa_legislacion/jurisprudencia_administrativa/ley_impuesto_renta/{year}/ley_impuesto_renta_jadm{year}.htm",
+    "tipo": "indice"
+  },
+  {
+    "id": "dte",
+    "nombre": "SII — Formatos XML DTE",
+    "url": "https://www.sii.cl/servicios_online/3532-formato_xml-3811.html",
+    "tipo": "tecnica"
+  },
+  {
+    "id": "rcv",
+    "nombre": "SII — Registro de Compras y Ventas",
+    "url": "https://www.sii.cl/preguntas_frecuentes/factura_electronica/001_003_6971.htm",
+    "tipo": "orientacion"
+  },
+  {
+    "id": "f29",
+    "nombre": "SII — Guía F29",
+    "url": "https://www.sii.cl/ayudas/ayudas_por_servicios/2055-guia_f29-2056.html",
+    "tipo": "orientacion"
+  },
+  {
+    "id": "calendario",
+    "nombre": "SII — Calendario tributario",
+    "url": "https://misiir.sii.cl/cgi_calendario/calendario.cgi",
+    "tipo": "indice"
+  },
+  {
+    "id": "indicadores",
+    "nombre": "SII — Valores y fechas",
+    "url": "https://www.sii.cl/valores_y_fechas/index_valores_y_fechas.html",
+    "tipo": "indice"
+  },
+  {
+    "id": "utm",
+    "nombre": "SII — UTM del año",
+    "url": "https://www.sii.cl/valores_y_fechas/utm/utm{year}.htm",
+    "tipo": "indicador"
+  },
+  {
+    "id": "uf",
+    "nombre": "SII — UF del año",
+    "url": "https://www.sii.cl/valores_y_fechas/uf/uf{year}.htm",
+    "tipo": "indicador"
+  },
+  {
+    "id": "exterior",
+    "nombre": "SII — Operaciones internacionales",
+    "url": "https://www.sii.cl/destacados/international_transactions/4562-4572-esp-4569.html",
+    "tipo": "orientacion"
+  },
+  {
+    "id": "diario-oficial",
+    "nombre": "Diario Oficial — Portal",
+    "url": "https://www.diariooficial.interior.gob.cl/",
+    "tipo": "indice"
+  },
+  {
+    "id": "ifrs",
+    "nombre": "IFRS Foundation — Marco contable en Chile",
+    "url": "https://www.ifrs.org/use-around-the-world/use-of-ifrs-standards-by-jurisdiction/view-jurisdiction/chile/",
+    "tipo": "tecnica"
+  }
+]

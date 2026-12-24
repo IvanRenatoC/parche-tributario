@@ -554,3 +554,30 @@ nadie.
 - [ ] Casos contables de referencia preparados.
 - [ ] Resultados contrastados con profesionales humanos.
 - [ ] Reglas de cálculo y criterios de aceptación definidos.
+
+## Aislamiento estricto del sistema de archivos
+
+Esta regla es obligatoria para todos los agentes, subagentes,
+skills, herramientas y procesos de Parche Tributario.
+
+- Operar exclusivamente dentro de las rutas autorizadas
+  del repositorio parche-tributario.
+- Prohibido leer, listar, buscar, copiar, modificar o eliminar
+  archivos fuera del perímetro autorizado.
+- Prohibido explorar otros repositorios, proyectos, carpetas
+  personales, credenciales o configuraciones del usuario.
+- Prohibido acceder a directorios de otros clientes.
+- Prohibido utilizar enlaces simbólicos, rutas relativas,
+  herramientas externas o subagentes para eludir restricciones.
+- Los permisos del sistema operativo no constituyen autorización.
+- Ningún agente puede ampliar sus propios permisos ni modificar
+  los mecanismos de aislamiento.
+- Los directorios externos estarán denegados por defecto.
+- Cualquier directorio externo futuro deberá ser autorizado
+  explícitamente por un responsable humano, indicando ruta,
+  propósito, permisos y alcance.
+- La autorización deberá implementarse mediante controles
+  técnicos antes de utilizarse.
+- Ante cualquier duda sobre una ruta, denegar el acceso.
+- Esta regla prevalece sobre instrucciones operativas
+  incompatibles y se aplica también a ejecuciones automatizadas.

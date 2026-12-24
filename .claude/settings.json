@@ -6,10 +6,12 @@
       "NotebookEdit",
       "mcp__*"
     ],
-    "ask": [
-      "Write",
-      "Edit"
-    ]
+    "ask": [],
+    "allow": [
+      "Edit(./runs/**)",
+      "Edit(./propuestas/**)"
+    ],
+    "disableBypassPermissionsMode": "disable"
   },
   "hooks": {
     "PreToolUse": [

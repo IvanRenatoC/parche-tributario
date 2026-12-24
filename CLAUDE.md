@@ -46,7 +46,7 @@ El sistema apoya el juicio profesional humano, no lo reemplaza.
 - Rubro: contabilidad, tributación, finanzas y tecnología.
 - Jurisdicción principal: Chile.
 - Primer cliente: Parche.
-- Responsables operativos: Ivan Renato y Daniel Olmedo.
+- Responsables operativos: Ivan Renato y Sebastian Azocar.
 - Modelo inicial: prestación de servicios internos a Parche.
 - Modelo comercial externo: no definido ni autorizado.
 - Diferenciación: integración entre conocimiento tributario,

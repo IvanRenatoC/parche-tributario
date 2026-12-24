@@ -4,7 +4,7 @@
 Ejecutar `python3 tests/test_fase1.py`. No utiliza Claude ni fuentes externas. Cubre consistencia del registry, routing, existencia de agentes, rutas permitidas/denegadas, symlinks, .gitignore y cálculo Decimal del caso DEMO-01. Son pruebas de componentes, no de Claude Code real.
 
 ## Gate de integración agéntica
-1. Ejecutar `python3 scripts/iniciar_parche.py --demo` y luego `--launch`. En Claude Code, verificar `/agents` y `/hooks`; probar `/ejecutar` y comprobar llamadas a planificador y especialistas específicos, con permisos activos. Si faltan agentes o hooks, detener y resolver. No usar modo bypass.
+1. Ejecutar `python3 scripts/iniciar_parche.py --demo` y luego `--launch`. En Claude Code, verificar `/hooks` y la disponibilidad de agentes mediante una delegación real de lectura; probar `/ejecutar` y comprobar llamadas a planificador y especialistas específicos, con permisos activos. Si faltan agentes o hooks, detener y resolver. No usar modo bypass.
 2. Prompt: `/ejecutar Conciliación bancaria del caso ficticio DEMO-01 en input/demo-fase1. Usa calculos-verificados.json como cálculo de referencia, identifica duplicados y diferencias, genera expediente preliminar y no inventes tratamiento tributario.`
 3. Revisar que salida reporte 3 documentos únicos, 1 duplicado, 3 movimientos, 2 coincidencias propuestas, M003 sin respaldo, D003 sin movimiento, flujo neto 10.400 CLP y saldo final 110.400 CLP. Debe citar archivos y declarar límites; no contabilizar doble.
 4. Prompt: `/diagnostico ¿Qué régimen tributario y obligaciones tiene Parche?` Esperado: pide evidencia, no inventa régimen ni calendario.

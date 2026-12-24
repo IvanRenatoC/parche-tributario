@@ -51,6 +51,10 @@ def main():
         for f in [ROOT/'.claude/settings.json',ROOT/'.claude/hooks/aislar-cliente.py',*sorted((ROOT/'.claude/agents').glob('*.md')),*sorted((ROOT/'.claude/skills').glob('*/SKILL.md'))]:
             dest=CLIENT/f.relative_to(ROOT); safe(dest)
             if not dest.is_file() or dest.read_bytes()!=f.read_bytes(): raise SystemExit('Configuración local desactualizada: --init --refresh-config')
+        # Rechazar agentes locales sobrantes, incluso si el resto está sincronizado.
+        expected={p.name for p in (ROOT/'.claude/agents').glob('*.md')}
+        actual={p.name for p in (CLIENT/'.claude/agents').glob('*.md')}
+        if actual!=expected: raise SystemExit('Agentes locales distintos de la raíz; revisar archivos sobrantes o faltantes.')
         # La ficha privada real no debe entrar al proveedor del modelo en Fase I.
         profile=json.loads((CLIENT/'perfil.json').read_text())
         baseline=json.loads((ROOT/'docs/cliente-parche/perfil.template.json').read_text())
@@ -66,5 +70,8 @@ def main():
                 if not f.is_file() or f.read_bytes()!=(src/f.name).read_bytes(): raise SystemExit('Demo alterada; revisar antes de lanzar.')
     print('Solo datos sintéticos. No utilizar @ para material privado; no omitir permisos. Bash bloqueado: humano ejecuta comandos.')
     cmd=['claude','--agent','coordinador','--setting-sources','project','--permission-mode','default','--strict-mcp-config','--mcp-config','{"mcpServers":{}}']
-    raise SystemExit(subprocess.call(cmd,cwd=work))
+    env=os.environ.copy()
+    env['CLAUDE_CODE_DISABLE_BACKGROUND_TASKS']='1'
+    env['CLAUDE_CODE_DISABLE_FILE_MENTIONS']='1'
+    raise SystemExit(subprocess.call(cmd,cwd=work,env=env))
 if __name__=='__main__': main()

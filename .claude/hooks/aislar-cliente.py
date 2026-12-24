@@ -30,6 +30,7 @@ def guard(d, root):
     if t in {'WebSearch','WebFetch'} and not client: return None
     if t not in {'Read','Write','Edit','Glob','Grep'}: return 'herramienta no autorizada en Fase I'
     raw=i.get('file_path') if t in {'Read','Write','Edit'} else i.get('path')
+    if t in {'Glob','Grep'} and raw is None: raw=str(cwd)
     if not isinstance(raw,str) or not raw: return 'ruta explícita obligatoria'
     lexical=Path(raw).expanduser(); lexical=lexical if lexical.is_absolute() else cwd/lexical
     p=lexical.resolve()
@@ -43,8 +44,13 @@ def guard(d, root):
             if not any(inside(p,client/x) and p!=client/x for x in ('runs','propuestas')): return 'escritura fuera del expediente'
             if 'adjuntos' in p.relative_to(client).parts or p.suffix.lower() not in {'.md','.json','.csv','.txt'}: return 'original o formato protegido'
         else:
+            # No permitir búsquedas amplias en la raíz del cliente.
+            # Solo carpetas de conocimiento, expediente y configuración revisable.
             allowed=shared+[client/x for x in ('input','runs','propuestas')]
+            allowed += [b/'.claude'/x for b in (root,client) for x in ('agents','skills')]
             singles=[root/'CLAUDE.md',client/'CLAUDE.md',client/'perfil.json',client/'notas.md']
+            singles += [b/'.claude'/x for b in (root,client) for x in ('settings.json','hooks/aislar-cliente.py')]
+            if p == client: return 'búsqueda amplia no autorizada; indique path input/, runs/ o propuestas/'
             if p not in singles and not any(inside(p,a) for a in allowed): return 'lectura fuera del cliente o conocimiento autorizado'
     else:
         if inside(p,clients): return 'sesión raíz no accede a clientes'
